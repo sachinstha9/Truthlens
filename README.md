@@ -54,14 +54,14 @@ Verdicts are based on retrieved evidence and should be reviewed as an aid, not a
 3. Install the dependencies:
 
    ```bash
-   pip install streamlit google-genai tavily-python trafilatura python-dotenv
+   pip install streamlit google-genai tavily-python trafilatura
    ```
 
-4. Create a `.env` file in the project root:
+4. Create `.streamlit/secrets.toml` in the project root:
 
-   ```dotenv
-   GEMINI_API_KEY=your_gemini_api_key
-   TAVILY_API_KEY=your_tavily_api_key
+   ```toml
+   GEMINI_API_KEY = "your_gemini_api_key"
+   TAVILY_API_KEY = "your_tavily_api_key"
    ```
 
 ## Running the Application
@@ -90,17 +90,19 @@ Open the local URL shown by Streamlit, enter a public article URL, and select **
 ├── scrape_news_article.py    # Article URL scraping
 ├── extract_claims.py         # Claim extraction with Gemini
 ├── get_relevant_articles.py  # Evidence search with Tavily
-└── evaluate_evidence.py      # Evidence and credibility evaluation
+├── evaluate_evidence.py      # Evidence and credibility evaluation
+└── .streamlit/
+    └── secrets.toml          # Local Streamlit API keys
 ```
 
-## Environment Variables
+## Streamlit Secrets
 
 | Variable | Description |
 |---|---|
 | `GEMINI_API_KEY` | API key used for claim extraction and evidence evaluation |
 | `TAVILY_API_KEY` | API key used to search for relevant evidence |
 
-Keep API keys out of source control. The repository `.gitignore` already excludes `.env`.
+Configure these values in `.streamlit/secrets.toml` for local development. On Streamlit Community Cloud, add the same values under **App settings > Secrets**. Keep API keys out of source control; the repository `.gitignore` excludes the entire `.streamlit` directory.
 
 ## Limitations
 
